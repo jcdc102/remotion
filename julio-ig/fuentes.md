@@ -143,3 +143,13 @@ Estilo nuevo: tipografía en movimiento según las referencias de Julio.
 - ✅ Verano de 35 a 40 °C; en invierno, con menos de 20 °C, llegan los «pájaros de la nieve»: Rodríguez Blanco (2020), p. 57.
 - ✅ Visitantes desde Alaska y Columbia Británica: Zermeño Flores y Cuevas Contreras (2020), p. 115.
 - ✅ Más de la mitad de los consultorios en 5 manzanas (173 de 311): INEGI, DENUE (7 nov 2026).
+
+## Reel navideño «Spend Christmas in Puerto Vallarta» (3 dic 2026)
+Clips gratuitos de Pexels (licencia Pexels, crédito al autor):
+- Escena 1, playa: RDNE Stock project, https://www.pexels.com/video/a-woman-posing-6259687/ (lugar no indicado; el texto no nombra un lugar).
+- Escena 2, luces: Raaj Ugar, https://www.pexels.com/video/nighttime-palm-trees-with-festive-lights-35842198/ (lugar no indicado; no es el Malecón).
+- Escena 3, ballenas jorobadas: Raymundo Guerrero, https://www.pexels.com/video/aerial-footage-of-whales-in-the-ocean-32800188/ (lugar no indicado).
+- Escena 4, tacos al pastor: Abraham Moreno, https://www.pexels.com/video/delicious-tacos-al-pastor-on-rotisserie-fire-34381226/ (CDMX, no El Centro de PV).
+- Escena 5, fuegos en el Malecón: FALTA CLIP. No hay clip libre del Malecón y el texto nombra el lugar.
+- Escena 6, cierre: Kelly Leonard, https://www.pexels.com/video/aerial-view-of-puerto-vallarta-s-iconic-church-32258583/ (sí es Puerto Vallarta: Parroquia de Nuestra Señora de Guadalupe).
+- Faltan logo.png y musica.mp3; música provisional: musica-diciembre.mp3 (pista de vidIQ de Julio).

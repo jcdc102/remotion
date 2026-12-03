@@ -14,6 +14,7 @@ import { PovTurismo, DURACION_POV } from "./PovTurismo";
 import { ChineseNewYear, DURACION_CNY } from "./ChineseNewYear";
 import { BrazilCarnival, DURACION_CARNAVAL } from "./BrazilCarnival";
 import { HotelCPM, DURACION_HOTEL } from "./HotelCPM";
+import { NavidadPV, DURACION_NAVIDAD } from "./NavidadPV";
 import { RadarPromo, DURACION_RADAR } from "./RadarPromo";
 import { HistoriaAlgodones, DURACION_HISTORIA_ALGODONES } from "./HistoriaAlgodones";
 
@@ -45,6 +46,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="ChineseNewYear" component={ChineseNewYear} durationInFrames={DURACION_CNY} fps={30} width={1920} height={1080} />
       <Composition id="BrazilCarnival" component={BrazilCarnival} durationInFrames={DURACION_CARNAVAL} fps={30} width={1920} height={1080} />
       <Composition id="HotelCPM" component={HotelCPM} durationInFrames={DURACION_HOTEL} fps={30} width={1920} height={1080} />
+      <Composition id="NavidadPV" component={NavidadPV} durationInFrames={DURACION_NAVIDAD} fps={30} width={1080} height={1920} />
     </>
   );
 };
