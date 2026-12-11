@@ -111,7 +111,8 @@ const Check: React.FC<{color: string; p: number}> = ({color, p}) => (
 	</div>
 );
 
-export const Modalidad: React.FC = () => {
+export const Modalidad: React.FC<{sinVoz?: boolean}> = ({sinVoz = false}) => {
+	const activeVoice = sinVoz ? [] : voice;
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
 
@@ -177,13 +178,13 @@ export const Modalidad: React.FC = () => {
 				src={staticFile('music.wav')}
 				volume={(f) => {
 					let duck = 0;
-					for (const [st, len] of voice) {
+					for (const [st, len] of activeVoice) {
 						duck = Math.max(duck, interpolate(f, [st * 30 - 6, st * 30, (st + len) * 30, (st + len) * 30 + 10], [0, 1, 1, 0], clamp));
 					}
 					return 0.6 - duck * 0.25;
 				}}
 			/>
-			{voice.map(([st], i) => (
+			{activeVoice.map(([st], i) => (
 				<Sequence key={`vo${i}`} from={Math.round(st * 30)} layout="none">
 					<Audio src={staticFile(`modalidad/vo/${String(i).padStart(2, '0')}.wav`)} volume={1} />
 				</Sequence>
