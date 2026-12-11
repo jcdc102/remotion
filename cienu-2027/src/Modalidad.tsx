@@ -180,7 +180,7 @@ export const Modalidad: React.FC = () => {
 					for (const [st, len] of voice) {
 						duck = Math.max(duck, interpolate(f, [st * 30 - 6, st * 30, (st + len) * 30, (st + len) * 30 + 10], [0, 1, 1, 0], clamp));
 					}
-					return 0.4 - duck * 0.25;
+					return 0.6 - duck * 0.25;
 				}}
 			/>
 			{voice.map(([st], i) => (
