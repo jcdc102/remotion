@@ -6,6 +6,7 @@ import { ReflexionDar, DURACION_REFLEXION_DAR } from "./ReflexionDar";
 import { Diciembre, DURACION_DICIEMBRE } from "./Diciembre";
 import { Algodones, DURACION_ALGODONES } from "./Algodones";
 import { AtardecerFrase, DURACION_ATARDECER } from "./AtardecerFrase";
+import { FraseEspacio, FraseMismoCielo, DURACION_FRASE_DIC } from "./FrasesDiciembre";
 import { AtardecerGratis, DURACION_GRATIS } from "./AtardecerGratis";
 import { AlgodonesMas } from "./AlgodonesMas";
 import { DURACION_MAS_EN, DURACION_MAS_ES } from "./algodones-mas-tiempos";
@@ -47,6 +48,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="BrazilCarnival" component={BrazilCarnival} durationInFrames={DURACION_CARNAVAL} fps={30} width={1920} height={1080} />
       <Composition id="HotelCPM" component={HotelCPM} durationInFrames={DURACION_HOTEL} fps={30} width={1920} height={1080} />
       <Composition id="NavidadPV" component={NavidadPV} durationInFrames={DURACION_NAVIDAD} fps={30} width={1080} height={1920} />
+      <Composition id="FraseEspacio" component={FraseEspacio} durationInFrames={DURACION_FRASE_DIC} fps={30} width={1080} height={1920} />
+      <Composition id="FraseMismoCielo" component={FraseMismoCielo} durationInFrames={DURACION_FRASE_DIC} fps={30} width={1080} height={1920} />
     </>
   );
 };
