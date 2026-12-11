@@ -44,6 +44,16 @@ const T = {
 	button: 335,
 };
 
+// Voz en off (public/modalidad/vo/NN.wav): [segundo de inicio, duración]
+const voice: [number, number][] = [
+	[1.2, 1.55], // ¿Presencial o virtual?
+	[2.75, 1.05], // ¡Tú eliges!
+	[3.6, 1.9], // Presenta tu ponencia en Puerto Vallarta…
+	[5.4, 2.58], // …o participa desde tu ciudad, sin viajar.
+	[8.3, 1.83], // Las dos modalidades cuentan.
+	[10.1, 5.01], // Envía tu resumen… y elige tu modalidad al registrarte.
+];
+
 // Efectos de sonido: [frame, archivo, volumen]
 const sfx: [number, string, number][] = [
 	[0, 'whoosh', 0.55],
@@ -163,7 +173,21 @@ export const Modalidad: React.FC = () => {
 
 	return (
 		<AbsoluteFill style={{background: BG, fontFamily: sans, color: INK, overflow: 'hidden'}}>
-			<Audio src={staticFile('music.wav')} volume={0.4} />
+			<Audio
+				src={staticFile('music.wav')}
+				volume={(f) => {
+					let duck = 0;
+					for (const [st, len] of voice) {
+						duck = Math.max(duck, interpolate(f, [st * 30 - 6, st * 30, (st + len) * 30, (st + len) * 30 + 10], [0, 1, 1, 0], clamp));
+					}
+					return 0.4 - duck * 0.25;
+				}}
+			/>
+			{voice.map(([st], i) => (
+				<Sequence key={`vo${i}`} from={Math.round(st * 30)} layout="none">
+					<Audio src={staticFile(`modalidad/vo/${String(i).padStart(2, '0')}.wav`)} volume={1} />
+				</Sequence>
+			))}
 			{sfx.map(([f, file, v], i) => (
 				<Sequence key={i} from={f} layout="none">
 					<Audio src={staticFile(`sfx/${file}.wav`)} volume={v} />
