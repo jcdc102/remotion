@@ -5,12 +5,13 @@ import { loadFont as cargarAnton } from "@remotion/google-fonts/Anton";
 import { SANS } from "./comun";
 
 // Promo del puesto de tostadas en el Wild West Los Algodones Vol. 1.0 (sáb 12 dic, 12:00 p.m. hora de Arizona).
+// Voz en off: «Rafael» (voz de biblioteca de ElevenLabs, el clon de Julio ya no está en su plan).
 // Fotos del puesto y la tostada, y el flyer del evento (Gobierno de Mexicali), enviados por Julio. Precios de Julio.
 const { fontFamily: WEST } = cargarRye("normal", { weights: ["400"], subsets: ["latin"] });
 const { fontFamily: ANTON } = cargarAnton("normal", { weights: ["400"], subsets: ["latin"] });
 
 const K = { madera: "#2B1A10", cafe: "#5A3520", mostaza: "#F2B33D", crema: "#FFF1D6", rojo: "#C8372D", jamaica: "#9E1B4F" };
-export const DURACION_PUESTO = 480;
+export const DURACION_PUESTO = 470;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -21,8 +22,8 @@ const MENU: { cosa: string; precio: string; emoji: string }[] = [
   { cosa: "Sodas de bote", precio: "$25", emoji: "🥫" },
   { cosa: "Jugos", precio: "$10", emoji: "🧃" },
 ];
-const MENU_DESDE = 255;
-const MENU_PASO = 22;
+// Cada precio entra cuando la voz lo dice (tiempos por palabra de ElevenLabs + 0.3 s de entrada)
+const MENU_EN = [195, 245, 297, 304, 311];
 
 // Fondo de tablones de madera para las pantallas de texto
 const Madera: React.FC = () => (
@@ -63,11 +64,11 @@ export const PuestoWildWest: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const D = DURACION_PUESTO;
-  const cortes = [75, 165, 240, 395];
+  const cortes = [56, 137, 188, 356];
   return (
     <AbsoluteFill style={{ background: K.madera }}>
       {/* 1. Gancho: la tostada de cerca */}
-      <Sequence from={0} durationInFrames={75}>
+      <Sequence from={0} durationInFrames={56}>
         <Foto src="puesto/tostada.jpg" desde={1.25} hasta={1.05} pos="50% 50%" />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,10,5,0.65) 0%, transparent 38%, transparent 70%, rgba(20,10,5,0.4) 100%)" }} />
         <div style={{ position: "absolute", left: 60, right: 60, top: 320 }}>
@@ -78,13 +79,13 @@ export const PuestoWildWest: React.FC = () => {
       </Sequence>
 
       {/* 2. El evento: flyer */}
-      <Sequence from={75} durationInFrames={90}>
+      <Sequence from={56} durationInFrames={81}>
         <Madera />
         <EventoFlyer />
       </Sequence>
 
       {/* 3. Ya está el puesto */}
-      <Sequence from={165} durationInFrames={75}>
+      <Sequence from={137} durationInFrames={51}>
         <Foto src="puesto/puesto.jpg" desde={1.0} hasta={1.12} pos="55% 50%" />
         <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(20,10,5,0.7) 0%, transparent 34%, transparent 72%, rgba(20,10,5,0.55) 100%)" }} />
         <div style={{ position: "absolute", left: 60, right: 60, top: 300 }}>
@@ -95,14 +96,14 @@ export const PuestoWildWest: React.FC = () => {
       </Sequence>
 
       {/* 4. Menú con precios */}
-      <Sequence from={240} durationInFrames={155}>
+      <Sequence from={188} durationInFrames={168}>
         <Madera />
         <div style={{ position: "absolute", left: 70, right: 160, top: 300 }}>
           <Titulo texto="Menú" tam={120} color={K.mostaza} desde={0} borde={K.madera} />
         </div>
         <div style={{ position: "absolute", left: 70, right: 150, top: 500, display: "flex", flexDirection: "column", gap: 26 }}>
           {MENU.map((m, i) => {
-            const s = spring({ frame: frame - (MENU_DESDE + i * MENU_PASO), fps, config: { damping: 13, mass: 0.8 } });
+            const s = spring({ frame: frame - MENU_EN[i], fps, config: { damping: 13, mass: 0.8 } });
             return (
               <div key={m.cosa} style={{ display: "flex", alignItems: "center", gap: 22, padding: "18px 26px", borderRadius: 18, background: i === 0 ? K.mostaza : "rgba(255,241,214,0.95)", boxShadow: "0 8px 0 rgba(0,0,0,0.35)", opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * -380}px) rotate(${(1 - s) * -4}deg)` }}>
                 <span style={{ fontSize: 58 }}>{m.emoji}</span>
@@ -115,12 +116,12 @@ export const PuestoWildWest: React.FC = () => {
       </Sequence>
 
       {/* 5. Cierre */}
-      <Sequence from={395} durationInFrames={85}>
+      <Sequence from={356} durationInFrames={114}>
         <Foto src="puesto/tostada.jpg" desde={1.05} hasta={1.15} pos="50% 50%" />
         <AbsoluteFill style={{ background: "rgba(30,14,6,0.55)" }} />
         <div style={{ position: "absolute", left: 60, right: 60, top: 380 }}>
           <Titulo texto="¡Te esperamos!" tam={104} color={K.mostaza} desde={0} borde={K.madera} />
-          <div style={{ marginTop: 40, fontFamily: SANS, fontWeight: 600, fontSize: 44, lineHeight: 1.35, color: K.crema, textAlign: "center", opacity: interpolate(frame, [410, 425], [0, 1], clamp), textShadow: "0 3px 16px rgba(0,0,0,0.6)" }}>
+          <div style={{ marginTop: 40, fontFamily: SANS, fontWeight: 600, fontSize: 44, lineHeight: 1.35, color: K.crema, textAlign: "center", opacity: interpolate(frame, [372, 386], [0, 1], clamp), textShadow: "0 3px 16px rgba(0,0,0,0.6)" }}>
             Wild West Los Algodones 🤠
             <br />
             Ven antes de que se acaben
@@ -130,7 +131,8 @@ export const PuestoWildWest: React.FC = () => {
 
       {cortes.map((c) => <Destello key={c} en={c} />)}
 
-      <Audio src={staticFile("musica-algodones.mp3")} volume={(f) => 0.32 * interpolate(f, [0, 8, D - 40, D], [0.8, 1, 1, 0], clamp)} />
+      <Audio src={staticFile("voz-puesto.mp3")} />
+      <Audio src={staticFile("musica-algodones.mp3")} volume={(f) => 0.14 * interpolate(f, [0, 8, D - 40, D], [0.8, 1, 1, 0], clamp)} />
       <Audio src={staticFile("sfx/golpe.wav")} volume={0.5} />
       {cortes.map((c) => (
         <Sequence key={c} from={c - 4} durationInFrames={30}>
@@ -138,11 +140,11 @@ export const PuestoWildWest: React.FC = () => {
         </Sequence>
       ))}
       {MENU.map((m, i) => (
-        <Sequence key={m.cosa} from={MENU_DESDE + i * MENU_PASO} durationInFrames={20}>
+        <Sequence key={m.cosa} from={MENU_EN[i]} durationInFrames={20}>
           <Audio src={staticFile("sfx/pop.wav")} volume={0.4} />
         </Sequence>
       ))}
-      <Sequence from={398} durationInFrames={40}>
+      <Sequence from={358} durationInFrames={40}>
         <Audio src={staticFile("sfx/ding.wav")} volume={0.35} />
       </Sequence>
     </AbsoluteFill>
@@ -153,7 +155,7 @@ const EventoFlyer: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame, fps, config: { damping: 14, mass: 0.9 } });
-  const fecha = spring({ frame: frame - 22, fps, config: { damping: 12 } });
+  const fecha = spring({ frame: frame - 40, fps, config: { damping: 12 } });
   return (
     <>
       <div style={{ position: "absolute", left: 60, right: 60, top: 270 }}>
