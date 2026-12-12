@@ -157,3 +157,8 @@ Clips gratuitos de Pexels (licencia Pexels, crédito al autor):
 ## Reel «Y fue suficiente» (12 dic 2026)
 - Fotos propias de Julio (carpeta de Drive): ventana, palmeras, sillas, ciudad, atardecer, luna. Convertidas de HEIC a JPG sin metadatos (sin ubicación). No se nombra el lugar.
 - Música: musica-diciembre.mp3 (provisional).
+
+## Casa familiar Estrella (12 dic 2026)
+- Fotos: recortadas de las capturas del anuncio de Airbnb que mandó Julio (listing 1824123105659802040).
+- Datos: descripción «Acerca del espacio», lista de amenidades y la única reseña (5 estrellas, traducida del inglés). El anuncio aún dice «Nuevo»: no hay calificación promedio, por eso se dice «primera reseña» y no «5.0».
+- Voz: «Ale Rodriguez» (biblioteca de ElevenLabs). Música: vidIQ (Lyria), instrumental.
