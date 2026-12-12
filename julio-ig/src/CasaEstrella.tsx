@@ -21,13 +21,13 @@ type Escena =
   | { tipo: "final" };
 
 type Idioma = "es" | "en";
-// Inicio de cada escena = inicio de su frase en la voz (menos 0.2 s)
+// Inicio de cada escena = inicio de su frase en la voz (menos 0.15 s). La voz se corta en los silencios reales (silencedetect), no con los tiempos de ElevenLabs, que venían corridos.
 const INICIOS: Record<Idioma, number[]> = {
-  es: [0, 108, 238, 334, 455, 602, 699, 790, 920, 1036, 1135, 1239, 1392, 1555],
-  en: [0, 126, 264, 368, 493, 636, 732, 814, 930, 1049, 1148, 1250, 1402, 1567],
+  es: [0, 111, 247, 345, 469, 618, 716, 803, 937, 1053, 1152, 1255, 1403, 1569],
+  en: [0, 138, 275, 377, 501, 642, 738, 817, 932, 1049, 1146, 1246, 1396, 1564],
 };
-export const DURACION_CASA = 1795;
-export const DURACION_CASA_EN = 1812;
+export const DURACION_CASA = 1798;
+export const DURACION_CASA_EN = 1800;
 const VOZ: Record<Idioma, string> = { es: "voz-casa.mp3", en: "voz-casa-en.mp3" };
 
 // Versión en inglés para turistas de EE. UU. (matrimonial = full bed)
