@@ -5,7 +5,7 @@ import { loadFont as cargarNunito } from "@remotion/google-fonts/Nunito";
 
 // Recorrido de «Casa familiar Estrella» (Airbnb, Los Algodones), 60 s vertical.
 // Fotos recortadas de las capturas del anuncio que mandó Julio. Datos sólo del anuncio (descripción, amenidades y la única reseña).
-// Voz: «Ale Rodriguez» (biblioteca de ElevenLabs), cortada por frase y colocada al inicio de cada escena. Música: vidIQ.
+// Voz: «Ale Rodriguez» en español y «Jaclyn» en inglés (biblioteca de ElevenLabs), cortada por frase y colocada al inicio de cada escena. Música: vidIQ.
 const { fontFamily: TITULO } = cargarFraunces("normal", { weights: ["600", "700"], subsets: ["latin"] });
 const { fontFamily: TEXTO } = cargarNunito("normal", { weights: ["600", "700", "800"], subsets: ["latin"] });
 
@@ -20,9 +20,35 @@ type Escena =
   | { tipo: "resena" }
   | { tipo: "final" };
 
-// Inicio de cada escena = inicio de su frase en public/voz-casa.mp3 (menos 0.2 s)
-const INICIOS = [0, 108, 238, 334, 455, 602, 699, 790, 920, 1036, 1135, 1239, 1392, 1555];
+type Idioma = "es" | "en";
+// Inicio de cada escena = inicio de su frase en la voz (menos 0.2 s)
+const INICIOS: Record<Idioma, number[]> = {
+  es: [0, 108, 238, 334, 455, 602, 699, 790, 920, 1036, 1135, 1239, 1392, 1555],
+  en: [0, 126, 264, 368, 493, 636, 732, 814, 930, 1049, 1148, 1250, 1402, 1567],
+};
 export const DURACION_CASA = 1795;
+export const DURACION_CASA_EN = 1812;
+const VOZ: Record<Idioma, string> = { es: "voz-casa.mp3", en: "voz-casa-en.mp3" };
+
+// Versión en inglés para turistas de EE. UU. (matrimonial = full bed)
+const TEXTO_EN = [
+  "Heading to Los Algodones?",
+  "Living room with AC",
+  "Room for everyone",
+  "Full kitchen",
+  "Bedroom 1: queen bed",
+  "Bedroom 2: two full beds",
+  "Full bathroom",
+  "guests",
+  "AC in living, dining & bedrooms",
+  "Yard, fire pit & washer",
+  "Wi-Fi & workspace",
+  "Private parking, no stairs, 1 pet welcome",
+];
+const T: Record<Idioma, { grande: string; resena: string; cita: string; huesped: string; pastilla: string; reserva: string }> = {
+  es: { grande: "Hasta 10", resena: "Primera reseña", cita: "«Seguro, limpio, espacioso»", huesped: "Huésped en Airbnb", pastilla: "A 10 min del cruce fronterizo", reserva: "Reserva en Airbnb:" },
+  en: { grande: "Up to 10", resena: "First review", cita: "Safe · Clean · Spacious", huesped: "Airbnb guest", pastilla: "10 min from the border crossing", reserva: "Book on Airbnb:" },
+};
 
 const ESCENAS: Escena[] = [
   { tipo: "foto", fotos: ["fachada"], texto: "¿Vienes a Los Algodones?", mov: "zoom" },
@@ -122,7 +148,7 @@ const Tarjeta: React.FC<{ iconos: string[]; texto: string; fondo: string; tinta:
   );
 };
 
-const Resena: React.FC = () => {
+const Resena: React.FC<{ t: (typeof T)["es"] }> = ({ t }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const c = spring({ frame, fps, config: { damping: 20, mass: 1 } });
@@ -135,17 +161,17 @@ const Resena: React.FC = () => {
             return <span key={i} style={{ fontSize: 96, color: P.terracota, transform: `scale(${s})`, display: "inline-block", lineHeight: 1 }}>★</span>;
           })}
         </div>
-        <div style={{ fontFamily: TEXTO, fontWeight: 800, fontSize: 40, letterSpacing: 4, color: P.salviaOscura, textTransform: "uppercase" }}>Primera reseña</div>
+        <div style={{ fontFamily: TEXTO, fontWeight: 800, fontSize: 40, letterSpacing: 4, color: P.salviaOscura, textTransform: "uppercase" }}>{t.resena}</div>
         <div style={{ fontFamily: TITULO, fontStyle: "italic", fontWeight: 600, fontSize: 70, lineHeight: 1.15, color: P.cafe, textAlign: "center", opacity: interpolate(frame, [70, 90], [0, 1], clamp) }}>
-          «Seguro, limpio, espacioso»
+          {t.cita}
         </div>
-        <div style={{ fontFamily: TEXTO, fontWeight: 600, fontSize: 32, color: "rgba(62,42,30,0.6)", opacity: interpolate(frame, [85, 105], [0, 1], clamp) }}>Huésped en Airbnb</div>
+        <div style={{ fontFamily: TEXTO, fontWeight: 600, fontSize: 32, color: "rgba(62,42,30,0.6)", opacity: interpolate(frame, [85, 105], [0, 1], clamp) }}>{t.huesped}</div>
       </div>
     </AbsoluteFill>
   );
 };
 
-const Final: React.FC<{ dur: number }> = ({ dur }) => {
+const Final: React.FC<{ dur: number; t: (typeof T)["es"] }> = ({ dur, t }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const zoom = interpolate(frame, [0, dur], [1.04, 1.16]);
@@ -157,46 +183,51 @@ const Final: React.FC<{ dur: number }> = ({ dur }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(62,42,30,0.75) 0%, rgba(62,42,30,0.2) 40%, rgba(62,42,30,0.15) 60%, rgba(62,42,30,0.7) 100%)" }} />
       <div style={{ position: "absolute", left: 80, right: 150, top: 320, display: "flex", justifyContent: "center" }}>
-        <div style={{ background: P.salvia, color: P.arenaClara, fontFamily: TEXTO, fontWeight: 800, fontSize: 40, padding: "14px 34px", borderRadius: 999, transform: `scale(${pill})` }}>A 10 min del cruce fronterizo</div>
+        <div style={{ background: P.salvia, color: P.arenaClara, fontFamily: TEXTO, fontWeight: 800, fontSize: 40, padding: "14px 34px", borderRadius: 999, transform: `scale(${pill})` }}>{t.pastilla}</div>
       </div>
       <div style={{ position: "absolute", left: 60, right: 140, top: 1000, display: "flex", flexDirection: "column", alignItems: "center", gap: 12, padding: "40px 20px", borderRadius: 36, background: "rgba(247,239,226,0.94)", boxShadow: "0 24px 50px rgba(0,0,0,0.35)", opacity: interpolate(frame, [70, 90], [0, 1], clamp), transform: `translateY(${interpolate(frame, [70, 95], [40, 0], clamp)}px)` }}>
-        <div style={{ fontFamily: TEXTO, fontWeight: 800, fontSize: 42, color: P.salviaOscura }}>Reserva en Airbnb:</div>
+        <div style={{ fontFamily: TEXTO, fontWeight: 800, fontSize: 42, color: P.salviaOscura }}>{t.reserva}</div>
         <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 80, lineHeight: 1.05, color: P.terracota, textAlign: "center" }}>Casa familiar Estrella</div>
       </div>
     </AbsoluteFill>
   );
 };
 
-export const CasaEstrella: React.FC = () => {
+export const CasaEstrella: React.FC = () => <Casa idioma="es" />;
+export const CasaEstrellaEN: React.FC = () => <Casa idioma="en" />;
+
+const Casa: React.FC<{ idioma: Idioma }> = ({ idioma }) => {
   const frame = useCurrentFrame();
-  const D = DURACION_CASA;
+  const D = idioma === "es" ? DURACION_CASA : DURACION_CASA_EN;
+  const ini = INICIOS[idioma];
+  const t = T[idioma];
   return (
     <AbsoluteFill style={{ background: P.arena }}>
       {ESCENAS.map((e, i) => {
-        const desde = INICIOS[i];
-        const hasta = i + 1 < INICIOS.length ? INICIOS[i + 1] + CRUCE : D;
+        const desde = ini[i];
+        const hasta = i + 1 < ini.length ? ini[i + 1] + CRUCE : D;
         const dur = hasta - desde;
         return (
           <Sequence key={i} from={desde} durationInFrames={dur}>
             <Fundido primera={i === 0}>
-              {e.tipo === "foto" ? <Foto fotos={e.fotos} texto={e.texto} mov={e.mov} dur={dur} /> : null}
-              {e.tipo === "tarjeta" ? <Tarjeta iconos={e.iconos} texto={e.texto} fondo={e.fondo} tinta={e.tinta} grande={e.grande} /> : null}
-              {e.tipo === "resena" ? <Resena /> : null}
-              {e.tipo === "final" ? <Final dur={dur} /> : null}
+              {e.tipo === "foto" ? <Foto fotos={e.fotos} texto={idioma === "es" ? e.texto : TEXTO_EN[i]} mov={e.mov} dur={dur} /> : null}
+              {e.tipo === "tarjeta" ? <Tarjeta iconos={e.iconos} texto={idioma === "es" ? e.texto : TEXTO_EN[i]} fondo={e.fondo} tinta={e.tinta} grande={e.grande ? t.grande : null} /> : null}
+              {e.tipo === "resena" ? <Resena t={t} /> : null}
+              {e.tipo === "final" ? <Final dur={dur} t={t} /> : null}
             </Fundido>
           </Sequence>
         );
       })}
       <AbsoluteFill style={{ background: "#000", opacity: interpolate(frame, [D - 20, D], [0, 1], clamp), pointerEvents: "none" }} />
 
-      <Audio src={staticFile("voz-casa.mp3")} />
+      <Audio src={staticFile(VOZ[idioma])} />
       <Audio src={staticFile("musica-casa.mp3")} volume={(f) => 0.14 * interpolate(f, [0, 15, D - 45, D], [0, 1, 1, 0], clamp)} />
-      {INICIOS.slice(1).map((f) => (
+      {ini.slice(1).map((f) => (
         <Sequence key={f} from={f - 3} durationInFrames={30}>
           <Audio src={staticFile("sfx/whoosh.wav")} volume={0.12} />
         </Sequence>
       ))}
-      <Sequence from={INICIOS[12] + 26} durationInFrames={45}>
+      <Sequence from={ini[12] + 26} durationInFrames={45}>
         <Audio src={staticFile("sfx/brillo.wav")} volume={0.25} />
       </Sequence>
     </AbsoluteFill>

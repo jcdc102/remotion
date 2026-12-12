@@ -8,7 +8,7 @@ import { Algodones, DURACION_ALGODONES } from "./Algodones";
 import { AtardecerFrase, DURACION_ATARDECER } from "./AtardecerFrase";
 import { FotosSuficiente, DURACION_FOTOS } from "./FotosSuficiente";
 import { PuestoWildWest, DURACION_PUESTO } from "./PuestoWildWest";
-import { CasaEstrella, DURACION_CASA } from "./CasaEstrella";
+import { CasaEstrella, CasaEstrellaEN, DURACION_CASA, DURACION_CASA_EN } from "./CasaEstrella";
 import { FraseEspacio, FraseMismoCielo, DURACION_FRASE_DIC } from "./FrasesDiciembre";
 import { AtardecerGratis, DURACION_GRATIS } from "./AtardecerGratis";
 import { AlgodonesMas } from "./AlgodonesMas";
@@ -56,6 +56,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FotosSuficiente" component={FotosSuficiente} durationInFrames={DURACION_FOTOS} fps={30} width={1080} height={1920} />
       <Composition id="PuestoWildWest" component={PuestoWildWest} durationInFrames={DURACION_PUESTO} fps={30} width={1080} height={1920} />
       <Composition id="CasaEstrella" component={CasaEstrella} durationInFrames={DURACION_CASA} fps={30} width={1080} height={1920} />
+      <Composition id="CasaEstrellaEN" component={CasaEstrellaEN} durationInFrames={DURACION_CASA_EN} fps={30} width={1080} height={1920} />
     </>
   );
 };
