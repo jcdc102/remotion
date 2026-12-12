@@ -153,3 +153,7 @@ Clips gratuitos de Pexels (licencia Pexels, crédito al autor):
 - Escena 5, fuegos en el Malecón: FALTA CLIP. No hay clip libre del Malecón y el texto nombra el lugar.
 - Escena 6, cierre: Kelly Leonard, https://www.pexels.com/video/aerial-view-of-puerto-vallarta-s-iconic-church-32258583/ (sí es Puerto Vallarta: Parroquia de Nuestra Señora de Guadalupe).
 - Faltan logo.png y musica.mp3; música provisional: musica-diciembre.mp3 (pista de vidIQ de Julio).
+
+## Reel «Y fue suficiente» (12 dic 2026)
+- Fotos propias de Julio (carpeta de Drive): ventana, palmeras, sillas, ciudad, atardecer, luna. Convertidas de HEIC a JPG sin metadatos (sin ubicación). No se nombra el lugar.
+- Música: musica-diciembre.mp3 (provisional).
