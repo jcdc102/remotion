@@ -7,6 +7,7 @@ import { Diciembre, DURACION_DICIEMBRE } from "./Diciembre";
 import { Algodones, DURACION_ALGODONES } from "./Algodones";
 import { AtardecerFrase, DURACION_ATARDECER } from "./AtardecerFrase";
 import { FotosSuficiente, DURACION_FOTOS } from "./FotosSuficiente";
+import { PuestoWildWest, DURACION_PUESTO } from "./PuestoWildWest";
 import { FraseEspacio, FraseMismoCielo, DURACION_FRASE_DIC } from "./FrasesDiciembre";
 import { AtardecerGratis, DURACION_GRATIS } from "./AtardecerGratis";
 import { AlgodonesMas } from "./AlgodonesMas";
@@ -52,6 +53,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="FraseEspacio" component={FraseEspacio} durationInFrames={DURACION_FRASE_DIC} fps={30} width={1080} height={1920} />
       <Composition id="FraseMismoCielo" component={FraseMismoCielo} durationInFrames={DURACION_FRASE_DIC} fps={30} width={1080} height={1920} />
       <Composition id="FotosSuficiente" component={FotosSuficiente} durationInFrames={DURACION_FOTOS} fps={30} width={1080} height={1920} />
+      <Composition id="PuestoWildWest" component={PuestoWildWest} durationInFrames={DURACION_PUESTO} fps={30} width={1080} height={1920} />
     </>
   );
 };
