@@ -37,7 +37,6 @@ const T = {
 	todavia: 68,
 	strike: 90,
 	porTi: 130,
-	desliza: 142,
 	act2: 150,
 	items: [155, 234, 312],
 	act3: 404,
@@ -69,7 +68,6 @@ const sfx: [number, string, number][] = [
 	[T.strike, 'whip', 0.5],
 	[106, 'pop', 0.35],
 	[T.porTi, 'impact', 0.7],
-	[T.desliza, 'pop', 0.35],
 	[T.act2 - 4, 'whoosh', 0.45],
 	...T.items.flatMap((f): [number, string, number][] => [
 		[f, 'whip', 0.4],
@@ -157,8 +155,6 @@ export const IA: React.FC<{sinVoz?: boolean; sinMusica?: boolean}> = ({sinVoz = 
 	const todaviaChars = Math.floor(interpolate(frame, [T.todavia, T.todavia + 18], [0, '(todavía)'.length], clamp));
 	const strikeP = interpolate(frame, [T.strike, T.strike + 9], [0, 1], {...clamp, easing: ease});
 	const porTiS = pop(T.porTi, 8);
-	const deslizaP = fade(T.desliza);
-	const arrowX = frame > T.desliza ? Math.sin((frame - T.desliza) / 4) * 8 : 0;
 
 	// Constelación arriba a la derecha (como en el post)
 	const dots: [number, number, string][] = [
@@ -324,9 +320,6 @@ export const IA: React.FC<{sinVoz?: boolean; sinMusica?: boolean}> = ({sinVoz = 
 								</div>
 							</div>
 
-							<div style={{marginTop: 70, fontFamily: mono, fontWeight: 700, fontSize: 46, letterSpacing: 10, color: GREEN, opacity: deslizaP, display: 'flex', alignItems: 'center', gap: 26}}>
-								DESLIZA <span style={{color: YELLOW, transform: `translateX(${arrowX}px)`, display: 'inline-block'}}>→</span>
-							</div>
 						</div>
 					) : null}
 
@@ -362,7 +355,7 @@ export const IA: React.FC<{sinVoz?: boolean; sinMusica?: boolean}> = ({sinVoz = 
 														fontWeight: 700,
 														fontSize: 26,
 														opacity: stampS > 0.02 ? 1 : 0,
-														transform: `scale(${2.2 - 1.2 * stampS}) rotate(-10deg)`,
+														transform: `scale(${1.7 - 0.7 * stampS}) rotate(-10deg)`,
 													}}
 												>
 													IA ✕
@@ -428,7 +421,7 @@ export const IA: React.FC<{sinVoz?: boolean; sinMusica?: boolean}> = ({sinVoz = 
 								</span>
 							</div>
 							<div style={{fontWeight: 500, fontSize: 48, lineHeight: 1.35, opacity: enviaP, transform: `translateY(${(1 - enviaP) * 30}px)`}}>
-								Envía tu resumen hasta el <b style={{fontWeight: 800, whiteSpace: 'nowrap'}}>16 de enero.</b>
+								Envía tu resumen<br />hasta el <b style={{fontWeight: 800}}>16 de enero.</b>
 							</div>
 
 							<div
@@ -488,7 +481,7 @@ export const IA: React.FC<{sinVoz?: boolean; sinMusica?: boolean}> = ({sinVoz = 
 					<div style={{height: 2, background: '#E4E7EB', marginBottom: 40}} />
 					<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
 						{['ridmae.png', 'cuc.png', 'cualtos.png'].map((f) => (
-							<Img key={f} src={staticFile(f)} style={{height: f === 'ridmae.png' ? 80 : 92, mixBlendMode: 'multiply'}} />
+							<Img key={f} src={staticFile(f)} style={{height: f === 'ridmae.png' ? 80 : 92}} />
 						))}
 					</div>
 				</div>
