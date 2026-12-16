@@ -100,7 +100,7 @@ const ScreenIcon: React.FC<{size: number}> = ({size}) => (
 	</svg>
 );
 
-export const IA: React.FC<{sinVoz?: boolean}> = ({sinVoz = false}) => {
+export const IA: React.FC<{sinVoz?: boolean; sinMusica?: boolean}> = ({sinVoz = false, sinMusica = false}) => {
 	const activeVoice = sinVoz ? [] : voice;
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
@@ -199,6 +199,7 @@ export const IA: React.FC<{sinVoz?: boolean}> = ({sinVoz = false}) => {
 
 	return (
 		<AbsoluteFill style={{background: '#FFFFFF', fontFamily: sans, color: INK, overflow: 'hidden'}}>
+			{sinMusica ? null : (
 			<Audio
 				src={staticFile('ia/music.wav')}
 				volume={(f) => {
@@ -209,6 +210,7 @@ export const IA: React.FC<{sinVoz?: boolean}> = ({sinVoz = false}) => {
 					return 0.6 - duck * 0.25;
 				}}
 			/>
+			)}
 			{activeVoice.map(([st], i) => (
 				<Sequence key={`vo${i}`} from={Math.round(st * 30)} layout="none">
 					<Audio src={staticFile(`ia/vo/${String(i).padStart(2, '0')}.wav`)} volume={1} />
