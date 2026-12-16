@@ -3,6 +3,7 @@ import {Convocatoria} from './Convocatoria';
 import {Ejes} from './Ejes';
 import {Tutorial} from './Tutorial';
 import {Modalidad} from './Modalidad';
+import {IA} from './IA';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -35,6 +36,14 @@ export const RemotionRoot: React.FC = () => {
 			id="Modalidad"
 			component={Modalidad}
 			durationInFrames={480}
+			fps={30}
+			width={1080}
+			height={1920}
+		/>
+		<Composition
+			id="IA"
+			component={IA}
+			durationInFrames={720}
 			fps={30}
 			width={1080}
 			height={1920}
