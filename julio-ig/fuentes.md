@@ -162,3 +162,10 @@ Clips gratuitos de Pexels (licencia Pexels, crédito al autor):
 - Fotos: recortadas de las capturas del anuncio de Airbnb que mandó Julio (listing 1824123105659802040).
 - Datos: descripción «Acerca del espacio», lista de amenidades y la única reseña (5 estrellas, traducida del inglés). El anuncio aún dice «Nuevo»: no hay calificación promedio, por eso se dice «primera reseña» y no «5.0».
 - Voz: «Ale Rodriguez» (biblioteca de ElevenLabs). Música: vidIQ (Lyria), instrumental.
+
+## ¿Qué hace el contralor de un hotel? (Contralor, 17 dic 2026)
+Revisado el 17 dic 2026.
+- Funciones (presupuesto y comparación contra lo real; control interno de compras, inventarios y efectivo; supervisión de auditoría nocturna, cuentas por pagar y por cobrar y nómina; estados financieros mensuales con USALI): descripciones de vacantes de contralor de hotel (Hilton St. Petersburg, Westmont Hospitality, Schulte Hospitality en theladders.com y monster.com; Financial Controller en bayt.com). Son funciones comunes del puesto; pueden variar según el hotel.
+- USALI (Uniform System of Accounts for the Lodging Industry), publicado por la American Hotel & Lodging Association y la Hotel Association of New York City con fondos de HFTP: isbe.net (BMCE-770055).
+- Origen del sistema uniforme en 1926: tesis de la Universidad de Sevilla sobre contabilidad hotelera (core.ac.uk/download/51396159.pdf, resultados de búsqueda).
+- Voz: biblioteca de ElevenLabs «Rafael» (el clon de Julio no está disponible en el plan actual). Música: vidIQ.

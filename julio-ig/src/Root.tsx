@@ -1,3 +1,4 @@
+import { Contralor, DURACION_CONTRALOR } from "./Contralor";
 import { Composition } from "remotion";
 import { VuelosBaratos, DURACION_VUELOS } from "./VuelosBaratos";
 import { Turistificacion, DURACION_TURISTIFICACION } from "./Turistificacion";
@@ -57,6 +58,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="PuestoWildWest" component={PuestoWildWest} durationInFrames={DURACION_PUESTO} fps={30} width={1080} height={1920} />
       <Composition id="CasaEstrella" component={CasaEstrella} durationInFrames={DURACION_CASA} fps={30} width={1080} height={1920} />
       <Composition id="CasaEstrellaEN" component={CasaEstrellaEN} durationInFrames={DURACION_CASA_EN} fps={30} width={1080} height={1920} />
+      <Composition id="Contralor" component={Contralor} durationInFrames={DURACION_CONTRALOR} fps={30} width={1080} height={1920} />
     </>
   );
 };
