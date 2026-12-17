@@ -24,14 +24,6 @@ export const Aviso: React.FC = () => {
 			))}
 		</div>
 	);
-	const day = (dow: string, num: string) => (
-		<div style={{flex: 1, background: '#FFF4D6', borderRadius: 24, padding: '22px 0', textAlign: 'center'}}>
-			<div style={{fontFamily: mono, fontWeight: 700, fontSize: 26, letterSpacing: 4, color: '#8A6A00'}}>{dow}</div>
-			<div style={{fontWeight: 800, fontSize: 84, lineHeight: 1.05, color: INK}}>{num}</div>
-			<div style={{fontFamily: mono, fontWeight: 700, fontSize: 24, letterSpacing: 3, color: '#8A6A00'}}>DIC</div>
-		</div>
-	);
-
 	return (
 		<AbsoluteFill style={{background: '#fff', fontFamily: sans, color: INK}}>
 			<div style={{position: 'absolute', top: 0, left: 0, right: 0}}>{bar}</div>
@@ -53,17 +45,14 @@ export const Aviso: React.FC = () => {
 					El gestor podría presentar <span style={{color: RED}}>fallas</span> este fin de semana
 				</div>
 
-				<div style={{marginTop: story ? 60 : 40, display: 'flex', gap: 22, alignItems: 'center'}}>
-					{day('SÁB', '19')}
-					<div style={{fontWeight: 800, fontSize: 60, color: YELLOW}}>→</div>
-					{day('DOM', '20')}
-					<div style={{fontWeight: 800, fontSize: 60, color: YELLOW}}>→</div>
-					{day('LUN', '21')}
+				<div style={{marginTop: story ? 50 : 34, alignSelf: 'flex-start', background: '#FFF4D6', borderRadius: 20, padding: story ? '20px 34px' : '16px 30px', fontWeight: 800, fontSize: story ? 56 : 50, letterSpacing: -1}}>
+					Del 19 al 21 de diciembre
 				</div>
 
-				<div style={{marginTop: story ? 60 : 40, fontWeight: 500, fontSize: story ? 44 : 38, lineHeight: 1.4}}>
+				<div style={{marginTop: story ? 60 : 40, fontWeight: 500, fontSize: story ? 42 : 35, lineHeight: 1.4}}>
 					Por mantenimiento de los sistemas de la UdeG, el gestor del congreso puede tener <b style={{fontWeight: 700}}>intermitencias</b>.{' '}
-					<b style={{fontWeight: 800, color: GREEN}}>Te recomendamos enviar tu resumen antes del sábado</b> o a partir del martes 22.
+					<b style={{fontWeight: 800, color: GREEN}}>Te recomendamos enviar tu resumen antes del sábado</b> o a partir del martes 22.{' '}
+					Te pedimos <b style={{fontWeight: 700}}>paciencia</b> si se presenta algún problema.
 				</div>
 
 				<div style={{marginTop: story ? 60 : 36, display: 'flex', alignItems: 'center', gap: 18, borderLeft: `8px solid ${GREEN}`, paddingLeft: 26}}>
