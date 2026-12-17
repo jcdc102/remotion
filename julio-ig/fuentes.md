@@ -169,3 +169,13 @@ Revisado el 17 dic 2026.
 - USALI (Uniform System of Accounts for the Lodging Industry), publicado por la American Hotel & Lodging Association y la Hotel Association of New York City con fondos de HFTP: isbe.net (BMCE-770055).
 - Origen del sistema uniforme en 1926: tesis de la Universidad de Sevilla sobre contabilidad hotelera (core.ac.uk/download/51396159.pdf, resultados de búsqueda).
 - Voz: biblioteca de ElevenLabs «Rafael» (el clon de Julio no está disponible en el plan actual). Música: vidIQ.
+
+## Campaña «Turista consciente» — video 1: «¿Eres buen turista?» (BuenTurista, 17 dic 2026)
+Revisado el 17 dic 2026.
+- Los 5 consejos salen de «Consejos para un viajero responsable» (Tips for a Responsible Traveller), del Comité Mundial de Ética del Turismo de ONU Turismo, basados en el Código Ético Mundial para el Turismo (1999); versión revisada en 2020. Se leyó el folleto oficial publicado por UNWTO Asia-Pacífico (unwto-ap.org/wp-content/uploads/2021/12/tips-for-travellers.pdf) y la página untourism.int/es/node/17069.
+  1. Infórmate de costumbres y tradiciones; aprende unas palabras del idioma local.
+  2. Pide permiso antes de fotografiar a alguien (respeta su privacidad).
+  3. Las atracciones con animales pueden implicar maltrato; no compres productos de especies en peligro.
+  4. Paga un precio justo a vendedores y artesanos; compra artesanía local; contrata guías locales.
+  5. Reduce residuos, plásticos de un solo uso, agua y energía; llévate fotos y no dejes más que una buena impresión.
+- Voz: biblioteca de ElevenLabs «Rafael». Música: vidIQ.
