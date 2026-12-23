@@ -7,13 +7,12 @@ const {fontFamily: sans} = loadMontserrat('normal', {weights: ['500', '700', '80
 const {fontFamily: mono} = loadMono('normal', {weights: ['500', '700'], subsets: ['latin']});
 
 const RED = '#D21F2A';
-const RED_DARK = '#A8141E';
 const GREEN = '#0E7C5A';
 const ORANGE = '#EE7D1F';
 const YELLOW = '#F5B400';
 const INK = '#1E2430';
 
-// Imágenes de temporada (Navidad y Año Nuevo) con el estilo de fondo rojo del aviso.
+// Imágenes de temporada (Navidad y Año Nuevo) con el estilo blanco original de la marca.
 // Publicación 1080×1350 e historia 1080×1920.
 export const Festivo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 	const {height} = useVideoConfig();
@@ -34,25 +33,25 @@ export const Festivo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 			pts.push([treeW / 2 - half + (n === 1 ? half : (i / (n - 1)) * half * 2), y]);
 		}
 	});
-	const dotColors = [YELLOW, '#fff', ORANGE, GREEN];
+	const dotColors = [RED, GREEN, ORANGE, YELLOW];
 	const tree = (
 		<svg width={treeW} height={treeH} viewBox={`0 0 ${treeW} ${treeH}`}>
 			{/* líneas entre filas vecinas */}
 			{pts.map(([x, y], i) =>
 				pts
 					.filter(([x2, y2]) => y2 > y && y2 - y < treeH / rows.length + 10 && Math.abs(x2 - x) < treeW / 4)
-					.map(([x2, y2], k) => <line key={`${i}-${k}`} x1={x} y1={y} x2={x2} y2={y2} stroke="#fff" strokeOpacity={0.45} strokeWidth={3} />),
+					.map(([x2, y2], k) => <line key={`${i}-${k}`} x1={x} y1={y} x2={x2} y2={y2} stroke="#D5D9DF" strokeWidth={3} />),
 			)}
 			{pts.map(([x, y], i) => (
 				<circle key={i} cx={x} cy={y} r={i === 0 ? 0 : 13 + random(`r${i}`) * 7} fill={dotColors[i % dotColors.length]} />
 			))}
 			{/* tronco y estrella */}
-			<rect x={treeW / 2 - 22} y={treeH - 70} width={44} height={50} rx={8} fill={YELLOW} opacity={0.9} />
+			<rect x={treeW / 2 - 22} y={treeH - 70} width={44} height={50} rx={8} fill={ORANGE} opacity={0.9} />
 			<path
 				transform={`translate(${treeW / 2} 70) scale(2.6)`}
 				d="M0 -16 4.7 -5.2 16 -4.9 7.1 2.3 10.2 13.4 0 6.9 -10.2 13.4 -7.1 2.3 -16 -4.9 -4.7 -5.2Z"
 				fill={YELLOW}
-				stroke="#fff"
+				stroke={ORANGE}
 				strokeWidth={1}
 			/>
 		</svg>
@@ -62,35 +61,34 @@ export const Festivo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 	const sparkles = Array.from({length: story ? 46 : 36}, (_, i) => {
 		const x = random(`x${i}`) * 1080;
 		const y = random(`y${i}`) * (height - footerH);
-		const c = [YELLOW, '#fff', ORANGE, GREEN][i % 4];
+		const c = [RED, GREEN, ORANGE, YELLOW][i % 4];
 		const s = 8 + random(`s${i}`) * 14;
 		const rot = random(`t${i}`) * 180;
 		return navidad ? (
-			<circle key={i} cx={x} cy={y} r={s / 3} fill="#fff" opacity={0.25 + random(`o${i}`) * 0.35} />
+			<circle key={i} cx={x} cy={y} r={s / 3} fill={c} opacity={0.18 + random(`o${i}`) * 0.2} />
 		) : (
 			<rect key={i} x={x} y={y} width={s} height={s * 0.45} rx={2} fill={c} opacity={0.85} transform={`rotate(${rot} ${x} ${y})`} />
 		);
 	});
 
 	return (
-		<AbsoluteFill style={{background: RED, fontFamily: sans, color: '#fff', overflow: 'hidden'}}>
-			<AbsoluteFill style={{backgroundImage: 'repeating-linear-gradient(135deg, transparent 0 46px, rgba(0,0,0,0.05) 46px 92px)'}} />
+		<AbsoluteFill style={{background: '#fff', fontFamily: sans, color: INK, overflow: 'hidden'}}>
 			<svg width={1080} height={height} style={{position: 'absolute', inset: 0}}>
 				{sparkles}
 			</svg>
-			<div style={{position: 'absolute', left: 0, top: 0, bottom: 0, width: 22, display: 'flex', flexDirection: 'column'}}>
-				{[YELLOW, GREEN, ORANGE, YELLOW].map((c, i) => (
-					<div key={i} style={{flex: 1, background: c}} />
-				))}
-			</div>
+			{['top', 'bottom'].map((pos) => (
+				<div key={pos} style={{position: 'absolute', left: 0, right: 0, [pos]: 0, height: 16, display: 'flex'}}>
+					{[RED, GREEN, ORANGE, YELLOW].map((c) => (
+						<div key={c} style={{flex: 1, background: c}} />
+					))}
+				</div>
+			))}
 
 			<div style={{position: 'absolute', left: pad, right: pad, top: story ? 140 : 70, display: 'flex', flexDirection: 'column'}}>
 				<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-					<div style={{background: '#fff', borderRadius: 24, padding: '16px 24px'}}>
-						<Img src={staticFile('logo.png')} style={{width: 250, display: 'block'}} />
-					</div>
+					<Img src={staticFile('logo.png')} style={{width: 300, display: 'block'}} />
 					{!navidad ? (
-						<div style={{background: YELLOW, color: INK, borderRadius: 999, padding: '14px 30px', fontFamily: mono, fontWeight: 700, fontSize: 30, letterSpacing: 5, transform: 'rotate(3deg)', boxShadow: '0 8px 0 rgba(0,0,0,0.18)'}}>
+						<div style={{background: YELLOW, color: INK, borderRadius: 999, padding: '14px 30px', fontFamily: mono, fontWeight: 700, fontSize: 30, letterSpacing: 5, transform: 'rotate(3deg)', boxShadow: '0 6px 0 rgba(0,0,0,0.08)'}}>
 							¡HOLA, 2027!
 						</div>
 					) : null}
@@ -99,8 +97,8 @@ export const Festivo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 				{navidad ? (
 					<>
 						<div style={{display: 'flex', justifyContent: 'center', marginTop: story ? 70 : 20}}>{tree}</div>
-						<div style={{marginTop: story ? 30 : 0, textAlign: 'center', fontWeight: 800, fontSize: story ? 116 : 112, lineHeight: 1, letterSpacing: -4, whiteSpace: 'nowrap'}}>¡Feliz Navidad!</div>
-						<div style={{marginTop: story ? 40 : 28, textAlign: 'center', fontWeight: 700, fontSize: story ? 46 : 38, lineHeight: 1.3, color: YELLOW}}>
+						<div style={{marginTop: story ? 30 : 0, textAlign: 'center', fontWeight: 800, fontSize: story ? 116 : 112, lineHeight: 1, letterSpacing: -4, whiteSpace: 'nowrap'}}>¡Feliz <span style={{color: RED}}>Navidad</span>!</div>
+						<div style={{marginTop: story ? 40 : 28, textAlign: 'center', fontWeight: 700, fontSize: story ? 46 : 38, lineHeight: 1.3, color: GREEN}}>
 							Gracias por enseñar, acompañar
 							<br />y seguir aprendiendo.
 						</div>
@@ -109,23 +107,23 @@ export const Festivo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 							<br />
 							familia y nuevas ideas.
 						</div>
-						<div style={{marginTop: story ? 60 : 30, textAlign: 'center', fontFamily: mono, fontWeight: 700, fontSize: story ? 28 : 24, letterSpacing: 3, opacity: 0.9}}>
+						<div style={{marginTop: story ? 60 : 30, textAlign: 'center', fontFamily: mono, fontWeight: 700, fontSize: story ? 28 : 24, letterSpacing: 3, color: '#5B6575'}}>
 							CON CARIÑO, EL EQUIPO DEL CIENU 2027
 						</div>
 					</>
 				) : (
 					<>
-						<div style={{marginTop: story ? 170 : 70, fontWeight: 800, fontSize: story ? 64 : 56, letterSpacing: -1.5, color: YELLOW}}>¡Feliz Año Nuevo!</div>
-						<div style={{fontWeight: 800, fontSize: story ? 330 : 290, lineHeight: 0.9, letterSpacing: -14, marginLeft: -10, textShadow: `0 14px 0 ${RED_DARK}`}}>2027</div>
+						<div style={{marginTop: story ? 170 : 70, fontWeight: 800, fontSize: story ? 64 : 56, letterSpacing: -1.5, color: GREEN}}>¡Feliz Año Nuevo!</div>
+						<div style={{fontWeight: 800, fontSize: story ? 330 : 290, lineHeight: 0.9, letterSpacing: -14, marginLeft: -10, paddingRight: 20, alignSelf: 'flex-start', background: `linear-gradient(90deg, ${RED}, ${ORANGE})`, WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent'}}>2027</div>
 						<div style={{marginTop: story ? 30 : 18, fontWeight: 800, fontSize: story ? 66 : 58, lineHeight: 1.05, letterSpacing: -2}}>Este es el año del CIENU.</div>
 						<div
 							style={{
 								marginTop: story ? 80 : 50,
-								background: '#fff',
+								background: '#F4F5F6',
 								color: INK,
 								borderRadius: 28,
+								borderLeft: `10px solid ${GREEN}`,
 								padding: story ? '40px 46px' : '30px 38px',
-								boxShadow: `0 14px 0 ${RED_DARK}`,
 							}}
 						>
 							<div style={{fontWeight: 500, fontSize: story ? 38 : 32, lineHeight: 1.35}}>
@@ -138,7 +136,7 @@ export const Festivo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 				)}
 			</div>
 
-			<div style={{position: 'absolute', left: 22, right: 0, bottom: 0, height: footerH - 40, background: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: `0 ${pad}px ${story ? 30 : 0}px`, boxSizing: 'border-box'}}>
+			<div style={{position: 'absolute', left: pad, right: pad, bottom: story ? 90 : 50, height: footerH - 80, borderTop: '2px solid #E4E7EB', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
 				{['ridmae.png', 'cuc.png', 'cualtos.png'].map((f) => (
 					<Img key={f} src={staticFile(f)} style={{height: f === 'ridmae.png' ? 66 : 76}} />
 				))}
