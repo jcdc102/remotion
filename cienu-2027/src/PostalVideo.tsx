@@ -269,11 +269,11 @@ export const PostalVideo: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 				{navidad ? (
 					vertical ? (
 						<>
-							De nuestra familia CIENU
-							<br />a la tuya, con cariño.
+							Les deseamos que pasen
+							<br />una cálida Navidad.
 						</>
 					) : (
-						'De nuestra familia CIENU a la tuya, con cariño.'
+						'Les deseamos que pasen una cálida Navidad.'
 					)
 				) : (
 					'Gracias por caminar con nosotros.'
