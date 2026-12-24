@@ -179,3 +179,8 @@ Revisado el 17 dic 2026.
   4. Paga un precio justo a vendedores y artesanos; compra artesanía local; contrata guías locales.
   5. Reduce residuos, plásticos de un solo uso, agua y energía; llévate fotos y no dejes más que una buena impresión.
 - Voz: biblioteca de ElevenLabs «Rafael». Música: vidIQ.
+
+## Casa familiar Estrella, video 2: «Antes de reservar» (CasaFaq / CasaFaqEN, 24 dic 2026)
+- Mismos datos del anuncio que el video 1: hasta 10 huéspedes, 2 recámaras, aire en sala, comedor y recámaras, a 10 min del cruce fronterizo, cochera, sin escalones, 1 mascota, wifi y área de trabajo. Sin precio ni teléfono.
+- La escena de la frontera es un esquema (casa → cruce), no un mapa ni una toma del lugar.
+- Voces de biblioteca de ElevenLabs: «Ale Rodriguez» (es) y «Jaclyn» (en). Música: vidIQ.
