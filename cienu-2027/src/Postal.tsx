@@ -158,8 +158,8 @@ export const Postal: React.FC<{tipo: 'navidad' | 'anio'}> = ({tipo}) => {
 					<>
 						<div style={{marginTop: story ? 40 : 10, fontFamily: script, fontSize: story ? 150 : 128, lineHeight: 1.05, color: RED, whiteSpace: 'nowrap'}}>Feliz Navidad</div>
 						<div style={{marginTop: story ? 26 : 14, fontFamily: serifItalic, fontStyle: 'italic', fontSize: story ? 44 : 38, textAlign: 'center', lineHeight: 1.35}}>
-							Nuestros mejores deseos
-							<br />para ustedes y sus familias.
+							Hoy la única tarea es disfrutar.
+							<br />Gracias por ser parte de esta comunidad.
 						</div>
 					</>
 				) : (
