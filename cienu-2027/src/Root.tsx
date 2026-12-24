@@ -6,6 +6,7 @@ import {Modalidad} from './Modalidad';
 import {IA} from './IA';
 import {Aviso} from './Aviso';
 import {Festivo} from './Festivo';
+import {Postal} from './Postal';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -56,6 +57,10 @@ export const RemotionRoot: React.FC = () => {
 		<Composition id="NavidadHistoria" component={Festivo} defaultProps={{tipo: 'navidad' as const}} durationInFrames={1} fps={30} width={1080} height={1920} />
 		<Composition id="AnioNuevo" component={Festivo} defaultProps={{tipo: 'anio' as const}} durationInFrames={1} fps={30} width={1080} height={1350} />
 		<Composition id="AnioNuevoHistoria" component={Festivo} defaultProps={{tipo: 'anio' as const}} durationInFrames={1} fps={30} width={1080} height={1920} />
+		<Composition id="PostalNavidad" component={Postal} defaultProps={{tipo: 'navidad' as const}} durationInFrames={1} fps={30} width={1080} height={1350} />
+		<Composition id="PostalNavidadHistoria" component={Postal} defaultProps={{tipo: 'navidad' as const}} durationInFrames={1} fps={30} width={1080} height={1920} />
+		<Composition id="PostalAnio" component={Postal} defaultProps={{tipo: 'anio' as const}} durationInFrames={1} fps={30} width={1080} height={1350} />
+		<Composition id="PostalAnioHistoria" component={Postal} defaultProps={{tipo: 'anio' as const}} durationInFrames={1} fps={30} width={1080} height={1920} />
 		</>
 	);
 };
