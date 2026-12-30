@@ -217,7 +217,6 @@ export const Propositos: React.FC = () => {
 
 	return (
 		<AbsoluteFill style={{fontFamily: sans, opacity: interpolate(frame, [durationInFrames - 12, durationInFrames - 1], [1, 0], clamp)}}>
-			<Audio src={staticFile('propositos/music.wav')} volume={0.75} />
 			<Sequence from={INTRO - 40} layout="none">
 				<Audio src={staticFile('sfx/riser.wav')} volume={0.35} />
 			</Sequence>
