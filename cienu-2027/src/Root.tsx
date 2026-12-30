@@ -8,6 +8,7 @@ import {Aviso} from './Aviso';
 import {Festivo} from './Festivo';
 import {Postal} from './Postal';
 import {PostalVideo} from './PostalVideo';
+import {Propositos} from './Propositos';
 
 export const RemotionRoot: React.FC = () => {
 	return (
@@ -66,6 +67,7 @@ export const RemotionRoot: React.FC = () => {
 		<Composition id="PostalVideoAnio" component={PostalVideo} defaultProps={{tipo: 'anio' as const}} durationInFrames={420} fps={30} width={1920} height={1080} />
 		<Composition id="PostalVideoNavidadVertical" component={PostalVideo} defaultProps={{tipo: 'navidad' as const}} durationInFrames={420} fps={30} width={1080} height={1920} />
 		<Composition id="PostalVideoAnioVertical" component={PostalVideo} defaultProps={{tipo: 'anio' as const}} durationInFrames={420} fps={30} width={1080} height={1920} />
+		<Composition id="Propositos" component={Propositos} durationInFrames={1230} fps={30} width={1080} height={1920} />
 		</>
 	);
 };
